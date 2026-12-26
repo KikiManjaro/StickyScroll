@@ -109,6 +109,11 @@ jobs:
       # Run Qodana inspections
       - name: Qodana - Code Inspection
         uses: JetBrains/qodana-action@v2026.2
+        with:
+          # pr-mode analyse aussi le commit de base (main) ; main déclare le plugin
+          # org.jetbrains.qodana 0.1.14, qui n'existe pas sur le portail Gradle, donc
+          # cette passe échoue avant même d'analyser la PR. On analyse la tête de la PR.
+          pr-mode: false
 
       # Prepare plugin archive content for creating artifact
       - name: Prepare Plugin Artifact
