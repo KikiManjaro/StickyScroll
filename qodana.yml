@@ -2,6 +2,10 @@
 # https://www.jetbrains.com/help/qodana/qodana-yaml.html
 
 version: 1.0
+# Linter JVM communautaire : aucun jeton Qodana Cloud requis (le profil par
+# defaut demande desormais QODANA_TOKEN).
+linter: jetbrains/qodana-jvm-community:2026.2
+projectJDK: "17"
 profile:
   name: qodana.recommended
 exclude:
